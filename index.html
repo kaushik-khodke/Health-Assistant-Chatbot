@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>HealthWise Pro - AI-Powered Health Advisory</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Neural Network Background -->
+    <div class="neural-network" id="neuralNetwork"></div>
+    
+    <!-- Floating Hearts for Wellness -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <!-- Enhanced Controls -->
+    <div class="controls">
+        <div class="control-group">
+            <button class="control-btn" id="themeToggle" title="Toggle Theme">🌙</button>
+            <button class="control-btn" id="soundToggle" title="Toggle Sound">🔊</button>
+        </div>
+        <div class="control-group">
+            <button class="control-btn" id="emergencyToggle" title="Emergency">🚨</button>
+        </div>
+        <div class="control-group">
+            <button class="control-btn" id="notificationToggle" title="Notifications">🔔</button>
+        </div>
+    </div>
+    
+    <!-- Notification Center -->
+    <div class="notification-center" id="notificationCenter">
+        <div class="notification-header">Health Notifications</div>
+        <div class="notification-list" id="notificationList">
+            <div class="notification-item">
+                💊 Medication reminder: Take your vitamins
+            </div>
+            <div class="notification-item">
+                💧 Hydration alert: Drink more water today
+            </div>
+            <div class="notification-item">
+                🚶 Activity reminder: Time for your walk
+            </div>
+        </div>
+    </div>
+    
+    <!-- Health Dashboard -->
+    <div class="health-dashboard" id="healthDashboard">
+        <div class="dashboard-header">📊 Health Metrics</div>
+        
+        <div class="metric-card">
+            <div class="metric-title">Heart Rate</div>
+            <div class="metric-value">72 <span style="font-size: 0.7em;">BPM</span></div>
+            <div class="metric-progress">
+                <div class="metric-progress-fill" style="width: 75%;"></div>
+            </div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="metric-title">Steps Today</div>
+            <div class="metric-value">8,459</div>
+            <div class="metric-progress">
+                <div class="metric-progress-fill" style="width: 84%;"></div>
+            </div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="metric-title">Sleep Quality</div>
+            <div class="metric-value">87%</div>
+            <div class="metric-progress">
+                <div class="metric-progress-fill" style="width: 87%;"></div>
+            </div>
+        </div>
+        
+        <div class="health-chart">
+            <div class="chart-line"></div>
+            <div class="chart-points">
+                <div class="chart-point"></div>
+                <div class="chart-point"></div>
+                <div class="chart-point"></div>
+                <div class="chart-point"></div>
+                <div class="chart-point"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Emergency Panel -->
+    <div class="emergency-panel" id="emergencyPanel">
+        <div class="emergency-header">🚨 Emergency Services</div>
+        <p style="text-align: center; color: #666; margin-bottom: 20px;">
+            Quick access to emergency contacts and services
+        </p>
+        
+        <div class="emergency-contacts">
+            <div class="emergency-contact" onclick="callEmergency('911')">
+                📞 Emergency: 911
+            </div>
+            <div class="emergency-contact" onclick="callEmergency('poison')">
+                ☠️ Poison Control
+            </div>
+            <div class="emergency-contact" onclick="callEmergency('doctor')">
+                👨‍⚕️ My Doctor
+            </div>
+            <div class="emergency-contact" onclick="callEmergency('pharmacy')">
+                💊 24hr Pharmacy
+            </div>
+        </div>
+        
+        <button class="back-btn" onclick="closeEmergency()" style="width: 100%; margin-top: 20px;">
+            Close
+        </button>
+    </div>
+    
+    <!-- Enhanced AI Chat Integration -->
+    <button class="ai-chat-toggle" id="aiChatToggle" title="AI Health Assistant">
+        🤖
+    </button>
+    
+    <div class="ai-chat-panel" id="aiChatPanel">
+        <div class="chat-header">
+            <div class="ai-pulse"></div>
+            <div class="chat-title">
+                <span style="font-weight: 600;">AI Health Assistant</span>
+                <div class="chat-status">Online • Ready to help</div>
+            </div>
+            <div class="chat-controls">
+                <!-- <button class="chat-control-btn" id="formatToggle" title="Toggle Format">📋</button> -->
+                <button class="chat-control-btn" id="clearChat" title="Clear Chat">🗑️</button>
+                <button class="chat-control-btn" id="minimizeChat" title="Minimize">➖</button>
+            </div>
+        </div>
+        
+        <!-- Format Selection -->
+        <div class="format-selector" id="formatSelector">
+            <div class="format-title">Response Format:</div>
+            <div class="format-options">
+    <span class="format-option">📝 <strong>Bullet Points</strong> - Clear, organized information</span>
+    <span class="format-option">🗂️ <strong>Flash Cards</strong> - Key facts and tips</span>
+</div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="ai-message welcome-message">
+                <div class="message-header">
+                    <span class="message-type">🤖 Welcome</span>
+                    <span class="message-time">Now</span>
+                </div>
+                <div class="message-content">
+                Hello! I'm your AI Health Assistant. I provide information in structured formats.
+                <br>
+                How can I assist you today?
+                </div>
+                </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <div class="input-wrapper">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Ask me about your health...">
+                <div class="input-actions">
+                    <button class="input-action-btn" id="voiceInput" title="Voice Input">🎤</button>
+                    <button class="input-action-btn" id="attachFile" title="Attach File">📎</button>
+                </div>
+            </div>
+            <button class="chat-send" id="chatSend">
+                <span class="send-icon">➤</span>
+            </button>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="quick-actions" id="quickActions">
+            <button class="quick-action" data-question="What are the symptoms of common cold?">
+                🤧 Cold Symptoms
+            </button>
+            <button class="quick-action" data-question="How to reduce high blood pressure?">
+                🫀 Blood Pressure
+            </button>
+            <button class="quick-action" data-question="Healthy diet tips for diabetes">
+                🍎 Diabetes Diet
+            </button>
+            <button class="quick-action" data-question="Exercise for back pain relief">
+                🏃 Back Pain Exercise
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="app-header">
+            <h1 class="app-title">HealthWise Pro</h1>
+            <p class="app-subtitle">Your AI-Powered Multilingual Health Advisory Companion</p>
+            <div class="ai-indicator">
+                <div class="ai-pulse"></div>
+            </div>
+        </div>
+
+        <!-- Language Selection Screen -->
+        <div class="screen active" id="languageScreen">
+            <h2 class="screen-title">Select Language / आपकी भाषा चुनें / ଆପଣଙ୍କର ଭାଷା ଚୟନ କରନ୍ତୁ</h2>
+            <div class="language-grid">
+                <button class="lang-option" onclick="selectLanguage('en')">
+                    🇮🇳 English
+                    <div style="font-size: 0.9rem; margin-top: 8px; opacity: 0.8;">
+                        Advanced AI Support
+                    </div>
+                </button>
+                <button class="lang-option" onclick="selectLanguage('hi')">
+                    🇮🇳 हिंदी
+                    <div style="font-size: 0.9rem; margin-top: 8px; opacity: 0.8;">
+                        उन्नत AI सहायता
+                    </div>
+                </button>
+                <button class="lang-option" onclick="selectLanguage('od')">
+                    🇮🇳 ଓଡ଼ିଆ
+                    <div style="font-size: 0.9rem; margin-top: 8px; opacity: 0.8;">
+                        ଉନ୍ନତ AI ସହାୟତା
+                    </div>
+                </button>
+                <button class="lang-option" onclick="selectLanguage('sat')">
+                    🇮🇳 ᱥᱟᱱᱛᱟᱲᱤ (Santali)                                         
+                    <div style="font-size: 0.9rem; margin-top: 8px; opacity: 0.8;">
+                        ᱟᱡᱟᱜ ᱟᱤ ᱥᱟᱱᱛᱟᱲᱤ ᱯᱟᱨᱢ
+                    </div>
+                </button>
+            </div>
+            
+            <!-- Smart Suggestions for Language Selection -->
+            <div class="smart-suggestions">
+                <div class="suggestions-title">✨ Quick Start Suggestions</div>
+                <div class="suggestions-grid">
+                    <div class="suggestion-chip" onclick="quickStart('symptom-check')">
+                        🔍 Symptom Checker
+                    </div>
+                    <div class="suggestion-chip" onclick="quickStart('medication-reminder')">
+                        💊 Medication Guide
+                    </div>
+                    <div class="suggestion-chip" onclick="quickStart('wellness-tips')">
+                        🌟 Wellness Tips
+                    </div>
+                    <div class="suggestion-chip" onclick="quickStart('emergency-info')">
+                        🚨 Emergency Info
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Disease Selection Screen -->
+        <div class="screen" id="diseaseScreen">
+            <div class="breadcrumb" id="breadcrumb">Step 2 of 5: Disease Selection</div>
+            <h2 class="screen-title" id="diseaseTitle">Select Disease or Problem</h2>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search diseases or symptoms...">
+                <div class="search-actions">
+                    <button class="voice-btn" id="voiceBtn" title="Voice Search">🎤</button>
+                    <button class="camera-btn" id="cameraBtn" title="Scan Symptoms">📷</button>
+                </div>
+            </div>
+            
+            <!-- Symptom Checker Integration -->
+            <div class="symptom-checker">
+                <div class="symptom-title">🔍 AI Symptom Analysis</div>
+                <p style="color: rgba(255,255,255,0.8); text-align: center; margin-bottom: 15px;">
+                    Select symptoms you're experiencing for AI-powered analysis
+                </p>
+                <div class="symptom-tags" id="symptomTags">
+                    <!-- Symptom tags will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="recent-searches" id="recentSearches" style="display: none;">
+                <div class="recent-title">Recent Searches:</div>
+                <div class="recent-items" id="recentItems"></div>
+            </div>
+            
+            <div class="disease-grid" id="diseaseGrid">
+                <!-- Disease items will be populated by JavaScript -->
+            </div>
+            
+            <button class="back-btn" onclick="goBack()">← Back</button>
+        </div>
+
+        <!-- Stage Selection Screen -->
+        <div class="screen" id="stageScreen">
+            <div class="breadcrumb" id="stageBreadcrumb">Step 3 of 5: Stage Selection</div>
+            <h2 class="screen-title" id="stageTitle">How severe is the problem?</h2>
+            <p id="stageDescription" style="text-align: center; color: rgba(255,255,255,0.8); margin-bottom: 20px;">
+                Select the intensity level for personalized recommendations
+            </p>
+
+            <div class="stage-grid">
+                <button class="stage-option stage-mild" onclick="selectStage(1)">
+                    <div class="stage-icon">😊</div>
+                    <div id="stage1Title">Stage 1</div>
+                    <div id="stage1Desc" style="font-size: 0.9rem; margin-top: 5px;">Mild</div>
+                </button>
+                <button class="stage-option stage-moderate" onclick="selectStage(2)">
+                    <div class="stage-icon">😐</div>
+                    <div id="stage2Title">Stage 2</div>
+                    <div id="stage2Desc" style="font-size: 0.9rem; margin-top: 5px;">Moderate</div>
+                </button>
+                <button class="stage-option stage-severe" onclick="selectStage(3)">
+                    <div class="stage-icon">😰</div>
+                    <div id="stage3Title">Stage 3</div>
+                    <div id="stage3Desc" style="font-size: 0.9rem; margin-top: 5px;">Severe</div>
+                </button>
+            </div>
+
+            <button class="back-btn" onclick="goBack()">← Back</button>
+        </div>
+
+        <!-- Option Selection Screen -->
+        <div class="screen" id="optionScreen">
+            <div class="breadcrumb" id="optionBreadcrumb">Step 4 of 5: Choose Information Type</div>
+            <h2 class="screen-title" id="optionTitle">What do you need to know?</h2>
+            
+            <div class="option-grid">
+                <button class="main-option constraints-option" onclick="selectOption('constraints')">
+                    <div style="font-size: 2.5rem; margin-bottom: 15px;">⚠️</div>
+                    <div id="constraintsTitle">Constraints</div>
+                    <div id="constraintsDesc" style="font-size: 1rem; margin-top: 10px; opacity: 0.9;">Physical & Food Restrictions</div>
+                </button>
+                <button class="main-option remedies-option" onclick="selectOption('remedies')">
+                    <div style="font-size: 2.5rem; margin-bottom: 15px;">🌿</div>
+                    <div id="remediesTitle">Remedies</div>
+                    <div id="remediesDesc" style="font-size: 1rem; margin-top: 10px; opacity: 0.9;">Ayurvedic & Home Solutions</div>
+                </button>
+            </div>
+            
+            <!-- Additional Options -->
+            <div class="smart-suggestions" style="margin-top: 30px;">
+                <div class="suggestions-title">Additional Services</div>
+                <div class="suggestions-grid">
+                    <div class="suggestion-chip" onclick="selectOption('prevention')">
+                        <span id="preventionChip">🛡️ Prevention Tips</span>
+                    </div>
+                    <div class="suggestion-chip" onclick="selectOption('lifestyle')">
+                        <span id="lifestyleChip">🏃‍♂️ Lifestyle</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="back-btn" onclick="goBack()">← Back</button>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="screen" id="resultsScreen">
+            <div class="breadcrumb" id="resultsBreadcrumb">Step 5 of 5: Results</div>
+            <h2 class="screen-title" id="resultsTitle">Recommended Information</h2>
+
+            <div id="resultsContent">
+                <!-- results will be inserted here -->
+            </div>
+
+            <button class="back-btn" onclick="goBack()">← Back</button>
+            <button class="back-btn" onclick="startOver()">🏠 Start Over</button>
+        </div>
+    </div>
+
+    <script>
+        // Emergency call handlers
+        function callEmergency(which) {
+            alert('Calling: ' + which);
+        }
+        function closeEmergency() {
+            document.getElementById('emergencyPanel').classList.remove('active');
+        }
+    </script>
+</body>
+</html>

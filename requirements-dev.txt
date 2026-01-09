@@ -1,0 +1,75 @@
+# Development Dependencies for HealthWise Pro
+# Install with: pip install -r requirements-dev.txt
+
+# Testing Framework
+pytest
+pytest-flask==1.3.0
+pytest-cov==4.1.0
+pytest-mock==3.12.0
+pytest-xdist==3.3.1  # Parallel test execution
+factory-boy==3.3.0    # Test data factories
+
+# Code Quality and Formatting
+black         # Code formatter
+flake8==6.1.0         # Linting
+isort==5.12.0         # Import sorting
+mypy==1.7.0           # Static type checking
+bandit==1.7.5         # Security linting
+pre-commit==3.5.0     # Git hooks for code quality
+
+# Development Server and Debugging
+Flask-DebugToolbar==0.13.1  # Debug toolbar for Flask
+python-dotenv==1.0.0         # Already in main requirements but needed for dev
+
+# Documentation Generation
+Sphinx       # Documentation generator
+sphinx-rtd-theme==1.3.0  # ReadTheDocs theme
+sphinx-autodoc-typehints==1.25.2  # Type hints in docs
+
+# Database Development Tools
+# Uncomment if using SQLAlchemy instead of raw SQLite
+# Flask-Migrate==4.0.5
+# alembic==1.12.1
+
+# API Testing and Development
+httpx==0.25.2         # Modern HTTP client for testing
+Faker==20.1.0         # Generate fake data for testing
+responses==0.24.1     # Mock HTTP requests in tests
+
+# Performance and Profiling
+py-spy==0.3.14        # Sampling profiler
+memory-profiler==0.61.0  # Memory usage profiling
+flask-profiler==1.8.1    # Flask request profiling
+
+# Development Utilities
+ipython==8.17.2       # Enhanced Python REPL
+ipdb==0.13.13         # IPython debugger
+watchdog==3.0.0       # File system event monitoring
+python-decouple==3.8  # Alternative to python-dotenv
+
+# Load Testing
+locust==2.17.0        # Load testing framework
+
+# Code Coverage and Reporting
+coverage[toml]==7.3.2  # Coverage measurement
+pytest-html==4.1.1     # HTML test reports
+
+# Linting Extensions
+flake8-bugbear==23.9.16      # Additional bug finding
+flake8-docstrings==1.7.0     # Docstring style checking
+flake8-import-order==0.18.2  # Import order checking
+pep8-naming==0.13.3          # PEP 8 naming conventions
+
+# Security Testing
+safety         # Check for security vulnerabilities in dependencies
+
+# Development Database (if needed)
+sqlite-utils  # SQLite utilities for development
+
+# Environment Management
+python-dotenv==1.0.0   # Load environment variables (duplicate but important)
+
+# Mock and Testing Utilities
+freezegun==1.2.2       # Mock datetime for testing
+responses==0.24.1      # Mock HTTP responses
+pytest-asyncio==0.21.1 # Async testing support
